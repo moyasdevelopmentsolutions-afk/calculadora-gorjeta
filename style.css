@@ -1,0 +1,125 @@
+html, body { overflow-x: hidden; }
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  padding: 80px 16px 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(160deg, #f70202, #a00e0e 60%, #530303);
+  color: #ffffff;
+}
+
+/* Neve caindo: três camadas de bolinhas em velocidades diferentes */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 100px 80px, #fff, transparent),
+    radial-gradient(4px 4px at 200px 150px, #fff, transparent);
+  background-size: 250px 250px, 180px 180px, 300px 300px;
+  animation: neve 12s linear infinite;
+}
+
+@keyframes neve {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 0 250px, 0 180px, 0 300px; }
+}
+
+.card {
+  position: relative;
+  box-sizing: border-box;
+  background: #bcddaf;
+  color: #000000;
+  border: 3px solid #317511;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 320px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Gorro de Papai Noel na ponta direita do card */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -102px;
+  right: -50px;
+  width: 160px;
+  height: 160px;
+  transform: scaleX(-1) rotate(-15deg);
+  background: url("imagem/chapeu.png") no-repeat center / contain;
+  z-index: 1;
+}
+
+h1 { color: #070707; margin-top: 8px; }
+h1::after { content: " 🎄"; }
+
+/* Rótulos */
+label, .rotulo {
+  display: block;
+  text-align: left;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+/* Campo do valor da conta, grande e em destaque */
+input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 2px solid #1c6d03;
+  border-radius: 8px;
+  font-size: 24px;
+  text-align: center;
+}
+input:focus { outline: 3px solid #f7b500; outline-offset: 2px; }
+
+button {
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+/* Botões de porcentagem */
+.opcoes { display: flex; gap: 8px; margin-bottom: 16px; }
+.opcoes button {
+  flex: 1;
+  padding: 12px 0;
+  font-size: 18px;
+  background: #ffffff;
+  color: #2e5f05;
+  border: 2px solid #2e5f05;
+}
+.opcoes button[aria-pressed="true"] { background: #2e5f05; color: #ffffff; }
+.opcoes button:hover { background: #14573f; color: #ffffff; }
+
+/* Resultado em destaque */
+.resultado {
+  background: #2e5f05;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+}
+.resultado p { margin: 0; }
+.cada { font-size: 14px; }
+.valor { font-size: 38px; font-weight: bold; margin: 4px 0 8px; overflow-wrap: anywhere; }
+.detalhe { font-size: 13px; opacity: 0.9; }
+
+.rodape { position: relative; margin-top: 16px; line-height: 1.5; }
+
+/* Quem prefere menos movimento no sistema não vê a neve */
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
